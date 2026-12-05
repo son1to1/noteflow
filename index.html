@@ -42,6 +42,14 @@
       <nav class="page-tree" id="page-tree" aria-label="Seitenverzeichnis"></nav>
 
       <div class="sidebar-footer">
+        <button class="sidebar-action-btn cloud-btn" id="auth-btn">
+          <span>☁️</span>
+          <span id="auth-btn-label">Cloud-Sync verbinden</span>
+        </button>
+        <button class="sidebar-action-btn" id="enable-push-btn">
+          <span>🔔</span>
+          <span id="push-btn-label">Push aktivieren</span>
+        </button>
         <button class="sidebar-action-btn install-btn hidden" id="install-pwa-btn">
           <span>📲</span>
           <span>App installieren</span>
@@ -65,7 +73,7 @@
           <div class="breadcrumb" id="breadcrumb"></div>
         </div>
         <div class="topbar-right">
-          <span class="save-indicator" id="save-indicator">Gespeichert</span>
+          <span class="save-indicator" id="save-indicator">Lokal</span>
         </div>
       </header>
 
@@ -75,6 +83,8 @@
             <button class="page-icon-btn" id="page-icon-btn" title="Icon ändern">📄</button>
             <input type="text" class="page-title-input" id="page-title-input" placeholder="Unbenannt" autocomplete="off">
           </div>
+
+          <div class="routine-bar hidden" id="routine-bar"></div>
 
           <div class="blocks-container" id="blocks-container"></div>
 
@@ -88,6 +98,12 @@
   <div class="popover-menu hidden" id="block-menu" role="menu"></div>
   <div class="popover-menu emoji-grid hidden" id="emoji-menu" role="menu"></div>
 
+  <div class="autocomplete-bar hidden" id="autocomplete-bar">
+    <span class="ac-badge">✨ Vorschlag</span>
+    <span class="ac-text" id="autocomplete-text"></span>
+    <button class="ac-apply-btn" id="autocomplete-apply-btn">Übernehmen (Tab)</button>
+  </div>
+
   <div class="modal-overlay hidden" id="search-modal">
     <div class="modal-card">
       <div class="search-input-wrap">
@@ -98,6 +114,63 @@
     </div>
   </div>
 
+  <div class="modal-overlay hidden" id="auth-modal">
+    <div class="modal-card modal-pad">
+      <h3 class="modal-title">☁️ Cloud-Sync & Verhaltenslerner</h3>
+      <p class="modal-sub" id="auth-modal-sub">Melde dich auf PC und iPhone mit derselben E-Mail an, um Seiten, Routinen und Erinnerungen live zu synchronisieren.</p>
+
+      <details id="cloud-config-details">
+        <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px;">⚙️ Server-Verbindung (nur lokal gespeichert)</summary>
+        <input type="url" id="cfg-url" class="modal-input" placeholder="Supabase Project URL (https://...supabase.co)">
+        <input type="text" id="cfg-key" class="modal-input" placeholder="Supabase Publishable Key (sb_publishable_...)">
+        <input type="text" id="cfg-vapid" class="modal-input" placeholder="VAPID Public Key (für Push)">
+        <div class="modal-actions" style="margin-bottom:8px;">
+          <button type="button" class="btn-primary" id="cfg-save-btn">Verbindung speichern</button>
+          <button type="button" class="btn-secondary" id="cfg-copy-btn">📋 Setup-Code kopieren</button>
+          <button type="button" class="btn-secondary" id="cfg-paste-btn">📥 Setup-Code einfügen</button>
+        </div>
+      </details>
+
+      <div id="auth-form-area">
+        <input type="email" id="auth-email" class="modal-input" placeholder="deine@email.de" autocomplete="email">
+        <input type="password" id="auth-password" class="modal-input" placeholder="Passwort (mind. 6 Zeichen)" autocomplete="current-password">
+        <div class="modal-actions">
+          <button class="btn-primary" id="auth-login-btn">Anmelden</button>
+          <button class="btn-secondary" id="auth-signup-btn">Neu registrieren</button>
+        </div>
+      </div>
+      <div id="auth-logged-area" class="hidden">
+        <p class="modal-sub">Angemeldet als: <strong id="auth-user-email"></strong></p>
+        <div class="modal-actions">
+          <button class="btn-secondary" id="auth-sync-now-btn">🔄 Jetzt synchronisieren</button>
+          <button class="btn-danger" id="auth-logout-btn">Abmelden</button>
+        </div>
+      </div>
+      <p class="modal-msg" id="auth-msg"></p>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="reminder-modal">
+    <div class="modal-card modal-pad">
+      <h3 class="modal-title">🔔 Push-Erinnerung planen</h3>
+      <p class="modal-sub" id="reminder-block-preview"></p>
+      <div class="quick-presets">
+        <button class="preset-btn" data-mins="30">In 30 Min</button>
+        <button class="preset-btn" data-preset="tonight">Heute 18:00</button>
+        <button class="preset-btn" data-preset="tomorrow">Morgen 09:00</button>
+      </div>
+      <input type="datetime-local" id="reminder-datetime" class="modal-input">
+      <div class="modal-actions">
+        <button class="btn-primary" id="reminder-save-btn">Speichern</button>
+        <button class="btn-danger hidden" id="reminder-delete-btn">Löschen</button>
+        <button class="btn-secondary" id="reminder-cancel-btn">Abbrechen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./learner.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
