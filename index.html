@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#ffffff" id="theme-color-meta">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="NoteFlow">
+  <title>NoteFlow – Dein Workspace</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="workspace-brand">
+          <span class="brand-badge">N</span>
+          <span class="brand-name">NoteFlow</span>
+        </div>
+        <button class="icon-btn mobile-only" id="close-sidebar-btn" title="Menü schließen" aria-label="Menü schließen">✕</button>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="sidebar-action-btn" id="open-search-btn">
+          <span>🔍</span>
+          <span>Suchen</span>
+          <kbd>Strg+K</kbd>
+        </button>
+        <button class="sidebar-action-btn" id="new-root-page-btn">
+          <span>＋</span>
+          <span>Neue Seite</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">SEITEN</div>
+      <nav class="page-tree" id="page-tree" aria-label="Seitenverzeichnis"></nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-action-btn install-btn hidden" id="install-pwa-btn">
+          <span>📲</span>
+          <span>App installieren</span>
+        </button>
+        <button class="sidebar-action-btn" id="toggle-theme-btn">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">Dunkelmodus</span>
+        </button>
+        <div class="backup-row">
+          <button class="sidebar-action-btn small" id="export-btn" title="Backup herunterladen">⬇️ Export</button>
+          <button class="sidebar-action-btn small" id="import-btn" title="Backup wiederherstellen">⬆️ Import</button>
+          <input type="file" id="import-file" accept="application/json" class="hidden">
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="toggle-sidebar-btn" title="Sidebar umschalten" aria-label="Sidebar umschalten">☰</button>
+          <div class="breadcrumb" id="breadcrumb"></div>
+        </div>
+        <div class="topbar-right">
+          <span class="save-indicator" id="save-indicator">Gespeichert</span>
+        </div>
+      </header>
+
+      <main class="editor-scroll" id="editor-scroll">
+        <article class="editor-page">
+          <div class="page-header">
+            <button class="page-icon-btn" id="page-icon-btn" title="Icon ändern">📄</button>
+            <input type="text" class="page-title-input" id="page-title-input" placeholder="Unbenannt" autocomplete="off">
+          </div>
+
+          <div class="blocks-container" id="blocks-container"></div>
+
+          <button class="add-block-bottom" id="add-block-bottom-btn">＋ Neuen Block hinzufügen (oder '/' tippen)</button>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <div class="popover-menu hidden" id="slash-menu" role="menu"></div>
+  <div class="popover-menu hidden" id="block-menu" role="menu"></div>
+  <div class="popover-menu emoji-grid hidden" id="emoji-menu" role="menu"></div>
+
+  <div class="modal-overlay hidden" id="search-modal">
+    <div class="modal-card">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Seiten oder Inhalte durchsuchen..." autocomplete="off">
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
